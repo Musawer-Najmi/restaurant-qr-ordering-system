@@ -1,0 +1,14 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "commands", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "limits", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "arrivals", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "guests", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "menu", "fieldPath": "items", "indexes": [] },
+    { "collectionGroup": "orders", "fieldPath": "lines", "indexes": [] },
+    { "collectionGroup": "tickets", "fieldPath": "lines", "indexes": [] },
+    { "collectionGroup": "rounds", "fieldPath": "lines", "indexes": [] },
+    { "collectionGroup": "bills", "fieldPath": "lines", "indexes": [] }
+  ]
+}

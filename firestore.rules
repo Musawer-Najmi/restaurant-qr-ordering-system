@@ -1,0 +1,79 @@
+rules_version = '2';
+
+// The browser only reads. Every write goes through the `command` function,
+// which uses the Admin SDK and bypasses these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /venues/{venue} {
+      function me() {
+        return get(/databases/$(database)/documents/venues/$(venue)/members/$(request.auth.uid)).data;
+      }
+      function staff() {
+        return request.auth != null
+          && request.auth.token.firebase.sign_in_provider != 'anonymous'
+          && exists(/databases/$(database)/documents/venues/$(venue)/members/$(request.auth.uid))
+          && me().active == true;
+      }
+      function role(allowed) {
+        return staff() && me().roles.hasAny(allowed);
+      }
+      function seated(session) {
+        return request.auth != null
+          && get(/databases/$(database)/documents/venues/$(venue)/sessions/$(session)/guests/$(request.auth.uid)).data.active == true;
+      }
+
+      match /menu/{doc} {
+        allow get: if true;
+      }
+      match /config/{doc} {
+        allow get: if staff();
+      }
+      match /members/{uid} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+        // Hosts and the lead pick waiters by name.
+        allow list: if role(['admin', 'host', 'lead']);
+      }
+      match /catalog/{item} {
+        allow read: if role(['admin']);
+      }
+      match /tables/{table} {
+        allow read: if role(['waiter', 'host', 'lead', 'cashier', 'admin']);
+      }
+      match /sessions/{session} {
+        allow read: if role(['waiter', 'host', 'lead', 'cashier']);
+        match /guests/{uid} {
+          allow get: if request.auth != null && request.auth.uid == uid;
+        }
+      }
+      match /orders/{order} {
+        allow read: if role(['waiter', 'host', 'lead', 'cashier']);
+      }
+      match /tickets/{ticket} {
+        allow read: if role(['lead', 'admin'])
+          || (role(['station']) && resource.data.station in me().stations);
+      }
+      match /arrivals/{uid} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow read: if role(['waiter', 'host', 'lead']);
+      }
+      match /requests/{request} {
+        allow read: if role(['waiter', 'host', 'lead', 'admin']);
+      }
+      match /guestViews/{session} {
+        allow get: if seated(session);
+        match /rounds/{round} {
+          allow read: if seated(session);
+        }
+      }
+      match /bills/{bill} {
+        allow read: if role(['cashier', 'admin']);
+      }
+      match /adjustments/{adjustment} {
+        allow read: if role(['cashier', 'admin']);
+      }
+      match /events/{event} {
+        allow read: if role(['admin']);
+      }
+    }
+  }
+}

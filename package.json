@@ -1,0 +1,46 @@
+{
+  "name": "restaurant-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm --prefix functions install",
+    "emulators": "npm --prefix functions run build && npx -y firebase-tools@16 emulators:start --project demo-venue",
+    "seed": "node functions/seed.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "test": "npm --prefix functions run build && npx -y firebase-tools@16 emulators:exec --project demo-venue --only auth,firestore,functions \"node --test tests/journey.test.mjs\"",
+    "deploy": "npm run build && npx -y firebase-tools@16 deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
+    "@fontsource/ibm-plex-serif": "^6.0.0",
+    "firebase": "^13.5.1",
+    "lucide-react": "^1.96.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "description": "QR code restaurant ordering system: digital menu, waiter floor view, kitchen display and cashier billing. React PWA on Firebase.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Musawer-Najmi/restaurant-qr-ordering-system.git"
+  },
+  "keywords": [
+    "restaurant-management-system",
+    "qr-menu",
+    "digital-menu",
+    "kitchen-display-system",
+    "firebase",
+    "pwa"
+  ],
+  "license": "MIT"
+}

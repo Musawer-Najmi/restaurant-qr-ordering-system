@@ -1,0 +1,16 @@
+node_modules
+dist
+functions/lib
+*.log
+
+# Yours alone: keys, the live project, private documents
+.env*
+!.env.example
+functions/.env*
+.firebase
+.firebaserc
+serviceAccount*.json
+*-adminsdk-*.json
+*.pem
+*.key
+*.docx
